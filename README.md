@@ -14,8 +14,6 @@ dp_icl/
 ├── prompts.py         # Prompt builders, inference, exemplar-set splitting
 ├── dp_mechanisms.py   # Gaussian noise, RNM, ESA
 ├── evaluation.py      # Evaluation loops + run_experiments()
-├── visualization.py   # DataFrames, plots, trade-off analysis
-└── save_results.py    # CSV export helpers
 ```
 
 ## Quick start
@@ -32,12 +30,6 @@ python main.py --method ESA --dataset docvqa
 
 # Custom epsilon sweep
 python main.py --method RNM --epsilons 0 1 4 8 inf
-
-# Quick smoke test
-python main.py --num_test 50 --num_train 200 --no_plot
-
-# Show example predictions
-python main.py --show_examples
 ```
 
 ## Key CLI arguments
@@ -51,11 +43,8 @@ python main.py --show_examples
 | `--M` | `10` | Ensemble size |
 | `--k_shot` | `4` | Examples per exemplar set |
 | `--num_test` | `1500` | Test samples |
-| `--num_train` | `1000` | Train samples (must be ≥ M×k) |
+| `--num_train` | `1000` | Train samples |
 | `--model_name` | gemma-2b-it | Any HuggingFace causal LM |
-| `--output_dir` | `/mnt/user-data/outputs` | CSV + plot destination |
-| `--show_examples` | off | Print sample predictions |
-| `--no_plot` | off | Skip matplotlib figures |
 
 ## Algorithms
 
