@@ -117,6 +117,16 @@ def dp_icl_predict_esa(
     Returns:
         Predicted answer string.
     """
+
+    candidate_set = []
+    for _ in range(M):
+      prompt = create_qa_prompt([], test_text, ocr_context)  # zero-shot
+      candidate = get_model_prediction(prompt, model, tokenizer)
+      candidate_set.append(candidate)
+
+    # Embed candidates
+    candidate_embeddings = np.array([embedding_model.encode(c) for c in candidate_set])
+  
     if epsilon == 0:
         prompt = create_qa_prompt([], test_text, ocr_context)
         return get_model_prediction(prompt, model, tokenizer)
@@ -143,6 +153,6 @@ def dp_icl_predict_esa(
 
     # Select the prediction whose embedding is closest to the noisy mean
     noisy_norm = noisy_embedding / (np.linalg.norm(noisy_embedding) + 1e-9)
-    cosine_sims = embeddings @ noisy_norm
+    cosine_sims = candidate_embeddings @ noisy_norm
     selected_idx = int(np.argmax(cosine_sims))
     return predictions[selected_idx]
